@@ -1,0 +1,179 @@
+{
+  "knowledge_base": {
+    "name": "高校社团学期项目材料初审规则",
+    "version": "2026.10",
+    "effective_date": "2026-10-10",
+    "owner": "校团委 / 计算机学院（软件学院）",
+    "notice": "本规则库为比赛原型用脱敏规则集，正式部署前须由学校制度责任人复核。"
+  },
+  "rules": [
+    {
+      "id": "R01",
+      "title": "团队人数范围",
+      "group": "团队资格",
+      "requirement": "社会实践或志愿服务团队人数应为 5 至 15 人。",
+      "policy_ref": "团队管理办法第 6 条",
+      "field": "team_size",
+      "operator": "between",
+      "expected": [5, 15],
+      "on_missing": "warning",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R02",
+      "title": "指导教师信息",
+      "group": "团队资格",
+      "requirement": "每个立项团队须明确 1 名指导教师并完成身份确认。",
+      "policy_ref": "立项申报工作指引第 2.3 条",
+      "field": "instructor.name",
+      "operator": "not_empty",
+      "on_missing": "failed",
+      "on_mismatch": "warning"
+    },
+    {
+      "id": "R03",
+      "title": "项目预算上限",
+      "group": "经费",
+      "requirement": "单次立项项目申请经费原则上不超过 2000 元。",
+      "policy_ref": "经费管理办法第 9 条",
+      "field": "budget.requested",
+      "operator": "lte",
+      "expected": 2000,
+      "on_missing": "warning",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R04",
+      "title": "预算分项合计",
+      "group": "经费",
+      "requirement": "预算分项之和必须等于申请总额，差额应为 0 元。",
+      "policy_ref": "经费管理办法第 10 条",
+      "operator": "money_equal",
+      "fields": ["budget.requested", "budget.line_item_total"],
+      "on_missing": "warning",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R05",
+      "title": "安全预案字数",
+      "group": "安全",
+      "requirement": "安全预案正文不少于 300 字。",
+      "policy_ref": "校外实践活动安全管理规定第 12 条",
+      "field": "safety_plan_words",
+      "operator": "gte",
+      "expected": 300,
+      "on_missing": "warning",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R06",
+      "title": "安全预案必备要素",
+      "group": "安全",
+      "requirement": "安全预案须覆盖交通、住宿、应急联系人、突发疾病和恶劣天气。",
+      "policy_ref": "校外实践活动安全管理规定第 12 条",
+      "operator": "contains_all",
+      "expected": ["交通", "住宿", "应急联系人", "突发疾病", "恶劣天气"],
+      "on_missing": "warning",
+      "on_mismatch": "warning"
+    },
+    {
+      "id": "R07",
+      "title": "全体成员安全承诺",
+      "group": "安全",
+      "requirement": "承诺书签名人数须与有效成员名单人数一致。",
+      "policy_ref": "安全承诺书填写规范第 4 条",
+      "operator": "count_equal",
+      "fields": ["signatures.commitments", "team_size"],
+      "on_missing": "failed",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R08",
+      "title": "教师签字可核验",
+      "group": "安全",
+      "requirement": "指导教师签字须清晰可辨，并与申报信息一致。",
+      "policy_ref": "安全承诺书填写规范第 4 条",
+      "operator": "human_verified_if_low_confidence",
+      "field": "signatures.instructor",
+      "confidence_threshold": 0.9,
+      "on_missing": "warning",
+      "on_mismatch": "warning"
+    },
+    {
+      "id": "R09",
+      "title": "活动起止日期有效",
+      "group": "时间",
+      "requirement": "开始日期不得晚于结束日期，单次活动不得超过 21 天。",
+      "policy_ref": "立项申报工作指引第 3.1 条",
+      "operator": "date_range_valid",
+      "expected_max_days": 21,
+      "on_missing": "warning",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R10",
+      "title": "申报材料日期一致",
+      "group": "时间",
+      "requirement": "申报书、成员表和活动日程中的起止日期必须一致。",
+      "policy_ref": "立项申报工作指引第 3.1 条",
+      "operator": "cross_file_equal",
+      "fields": ["activity_period.start", "activity_period.end"],
+      "on_missing": "warning",
+      "on_mismatch": "warning"
+    },
+    {
+      "id": "R11",
+      "title": "活动方案要素完整",
+      "group": "方案",
+      "requirement": "活动方案须包含目标、服务对象、内容、日程、预期成果与风险控制。",
+      "policy_ref": "立项申报工作指引第 2.5 条",
+      "operator": "contains_all",
+      "expected": ["目标", "对象", "内容", "日程", "预期成果", "风险控制"],
+      "on_missing": "warning",
+      "on_mismatch": "warning"
+    },
+    {
+      "id": "R12",
+      "title": "项目名称一致",
+      "group": "一致性",
+      "requirement": "申报书、Excel 汇总表和承诺书中的项目名称必须一致。",
+      "policy_ref": "材料归档规范第 2.1 条",
+      "operator": "cross_file_equal",
+      "field": "project_name",
+      "on_missing": "warning",
+      "on_mismatch": "warning"
+    },
+    {
+      "id": "R13",
+      "title": "成员信息有效",
+      "group": "团队资格",
+      "requirement": "成员姓名、学院、专业、学号和联系方式应完整，且同一学生不得重复计入。",
+      "policy_ref": "团队管理办法第 7 条",
+      "operator": "unique_rows_complete",
+      "fields": ["name", "department", "major", "student_id", "phone"],
+      "on_missing": "warning",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R14",
+      "title": "预算科目合规",
+      "group": "经费",
+      "requirement": "预算仅可用于交通、物资、保险、宣传等与项目直接相关且允许报销的科目。",
+      "policy_ref": "经费管理办法第 7 条",
+      "operator": "allowed_categories",
+      "on_missing": "warning",
+      "on_mismatch": "failed"
+    },
+    {
+      "id": "R15",
+      "title": "材料清单完整",
+      "group": "附件",
+      "requirement": "至少提交申报书、成员及预算信息表、全体成员安全承诺书三类材料。",
+      "policy_ref": "立项申报工作指引第 5.1 条",
+      "operator": "required_files_present",
+      "expected": ["申报书", "成员及预算信息表", "安全承诺书"],
+      "on_missing": "failed",
+      "on_mismatch": "failed"
+    }
+  ]
+}

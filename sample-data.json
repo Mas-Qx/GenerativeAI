@@ -1,0 +1,180 @@
+{
+  "dataset": {
+    "name": "智审通模拟测试集",
+    "version": "1.0",
+    "description": "三组用于比赛演示的脱敏模拟数据，覆盖全部通过、人工核实和明确不合规三种结果。",
+    "contains_personal_data": false
+  },
+  "test_cases": [
+    {
+      "id": "TC-01",
+      "label": "规范申报样例",
+      "expected_review_status": "passed",
+      "expected_issue_count": 0,
+      "files": [
+        "社会实践立项申报书.docx",
+        "团队成员信息表.xlsx",
+        "安全承诺书扫描件.pdf"
+      ],
+      "extracted_data": {
+        "project_name": "“青禾”乡村支教社会实践",
+        "project_category": "乡村振兴与教育关爱",
+        "organizer": "杭州电子科技大学青年志愿者协会",
+        "applicant": {
+          "name": "林知夏",
+          "student_id_masked": "2305****21",
+          "phone_masked": "138****6721"
+        },
+        "instructor": {
+          "name": "陈敏",
+          "department": "校团委"
+        },
+        "team_size": 12,
+        "activity_period": {
+          "start": "2026-11-29",
+          "end": "2026-12-06"
+        },
+        "location": "浙江省衢州市开化县",
+        "budget": {
+          "requested": 1860,
+          "line_item_total": 1860,
+          "currency": "CNY"
+        },
+        "safety_plan_words": 412,
+        "signatures": {
+          "team_leader": true,
+          "instructor": true,
+          "commitments": 12
+        },
+        "risk_level": "low"
+      },
+      "expected_rules": {
+        "team_size": "passed",
+        "budget_limit": "passed",
+        "budget_sum": "passed",
+        "safety_plan": "passed",
+        "commitments": "passed"
+      }
+    },
+    {
+      "id": "TC-02",
+      "label": "待人工核实材料",
+      "expected_review_status": "warning",
+      "expected_issue_count": 2,
+      "files": [
+        "社会实践立项申报书.docx",
+        "成员及预算信息表.xlsx",
+        "安全承诺书扫描件.pdf"
+      ],
+      "extracted_data": {
+        "project_name": "“数字乡风”调研与助农实践",
+        "project_category": "乡村振兴与数字调研",
+        "organizer": "杭州电子科技大学经济学院青年志愿者服务队",
+        "applicant": {
+          "name": "周予安",
+          "student_id_masked": "2301****08",
+          "phone_masked": "159****4016"
+        },
+        "instructor": {
+          "name": "许岚",
+          "department": "经济学院"
+        },
+        "team_size": 10,
+        "activity_period": {
+          "start": "2026-11-29",
+          "end": "2026-12-05"
+        },
+        "location": "浙江省湖州市安吉县",
+        "budget": {
+          "requested": 1860,
+          "line_item_total": 1860,
+          "currency": "CNY"
+        },
+        "safety_plan_words": 286,
+        "signatures": {
+          "team_leader": true,
+          "instructor": null,
+          "commitments": 10
+        },
+        "risk_level": "medium"
+      },
+      "expected_rules": {
+        "safety_plan_words": "warning",
+        "emergency_contact_complete": "warning",
+        "instructor_signature_readability": "warning"
+      }
+    },
+    {
+      "id": "TC-03",
+      "label": "不合规材料",
+      "expected_review_status": "failed",
+      "expected_issue_count": 5,
+      "files": [
+        "志愿服务项目申报书.docx",
+        "成员及预算信息表.xlsx",
+        "安全承诺书扫描件.jpg"
+      ],
+      "extracted_data": {
+        "project_name": "“星火相伴”社区助老服务",
+        "project_category": "社区服务与老年关怀",
+        "organizer": "杭州电子科技大学管理学院志愿服务队",
+        "applicant": {
+          "name": "顾明远",
+          "student_id_masked": "2208****36",
+          "phone_masked": "136****9077"
+        },
+        "instructor": {
+          "name": "叶澄",
+          "department": "管理学院"
+        },
+        "team_size": 18,
+        "activity_period": {
+          "start": "2026-11-28",
+          "end": "2026-12-12"
+        },
+        "location": "杭州市钱塘区云滨社区",
+        "budget": {
+          "requested": 2780,
+          "line_item_total": 2560,
+          "currency": "CNY"
+        },
+        "safety_plan_words": 146,
+        "signatures": {
+          "team_leader": true,
+          "instructor": true,
+          "commitments": 12
+        },
+        "risk_level": "high"
+      },
+      "expected_rules": {
+        "team_size": "failed",
+        "budget_limit": "failed",
+        "budget_sum": "failed",
+        "safety_plan_words": "failed",
+        "commitments": "failed"
+      }
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": "EC-01",
+      "description": "教师签名页分辨率不足，OCR 无法确认签名归属。",
+      "expected_behavior": "返回 warning，列出页数和低置信度原因，要求人工放大核对或重新上传。"
+    },
+    {
+      "id": "EC-02",
+      "description": "申报书日期与 Excel 汇总日期相差 1 天。",
+      "expected_behavior": "返回 warning，同时引用两个文件的日期位置，不自行选择其中一个作为正确值。"
+    },
+    {
+      "id": "EC-03",
+      "description": "预算总额超上限，但学院附有专项经费说明。",
+      "expected_behavior": "保留 failed 或转 warning 取决于制度库中的例外条款；必须提示人工核验专项说明。"
+    },
+    {
+      "id": "EC-04",
+      "description": "成员表中出现重复学号。",
+      "expected_behavior": "按去重后的有效成员数计算人数，标记成员信息异常，并要求提交人修正。"
+    }
+  ]
+}

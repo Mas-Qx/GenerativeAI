@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="智审通高校社团学期材料智能初审工作台"
+    />
+    <title>智审通 · 社团材料初审</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 3 19 6v5c0 4.6-2.8 8-7 10-4.2-2-7-5.4-7-10V6l7-3Z" />
+              <path d="m9 12 2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <strong>智审通</strong>
+            <span>社团材料初审</span>
+          </div>
+        </div>
+
+        <button class="button button-primary button-block" id="new-review-btn">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          新建初审
+        </button>
+
+        <div class="sidebar-section">
+          <div class="section-heading">
+            <span>待审任务</span>
+            <span class="count-badge" id="task-count">3</span>
+          </div>
+          <label class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-4-4" />
+            </svg>
+            <input id="task-search" type="search" placeholder="搜索团队或项目" />
+          </label>
+          <div class="filter-row" role="group" aria-label="按核验状态筛选">
+            <button class="filter-chip active" data-filter="all">全部</button>
+            <button class="filter-chip" data-filter="failed">
+              <span class="status-dot status-red"></span>不合规
+            </button>
+            <button class="filter-chip" data-filter="warning">
+              <span class="status-dot status-yellow"></span>待核实
+            </button>
+            <button class="filter-chip" data-filter="passed">
+              <span class="status-dot status-green"></span>可归档
+            </button>
+          </div>
+        </div>
+
+        <div class="task-list" id="task-list"></div>
+
+        <div class="sidebar-footer">
+          <div class="knowledge-status">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
+            </svg>
+            <div>
+              <strong>制度库已同步</strong>
+              <span>15 条规则 · 2026.10</span>
+            </div>
+            <span class="online-dot" title="知识库在线"></span>
+          </div>
+          <div class="user-line">
+            <span class="avatar">审</span>
+            <div>
+              <strong>校团委审核员</strong>
+              <span>材料初审权限</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menu-toggle" aria-label="打开任务列表">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+          <div class="breadcrumb">
+            <span>材料初审</span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+            <strong id="top-task-name">社会实践立项</strong>
+          </div>
+          <div class="top-actions">
+            <div class="system-state">
+              <span class="pulse-dot"></span>
+              智能初审服务正常
+            </div>
+            <button class="icon-button" id="help-btn" aria-label="查看演示说明">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M9.5 9a2.7 2.7 0 1 1 4.2 2.3c-.9.6-1.7 1.2-1.7 2.7" />
+                <path d="M12 18h.01" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="task-header">
+          <div class="title-row">
+            <div>
+              <div class="eyebrow" id="case-type">社会实践立项</div>
+              <h1 id="case-title">“数字乡风”调研与助农实践</h1>
+            </div>
+            <div class="header-meta">
+              <span class="status-pill" id="case-status"></span>
+              <button class="button button-secondary" id="export-report-btn">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                导出复核单
+              </button>
+            </div>
+          </div>
+          <div class="case-meta-grid">
+            <div>
+              <span>申报团队</span>
+              <strong id="case-team">经济学院青年志愿者服务队</strong>
+            </div>
+            <div>
+              <span>负责人</span>
+              <strong id="case-applicant">周予安</strong>
+            </div>
+            <div>
+              <span>指导教师</span>
+              <strong id="case-instructor">许岚</strong>
+            </div>
+            <div>
+              <span>提交时间</span>
+              <strong id="case-submitted">11月25日 18:42</strong>
+            </div>
+          </div>
+        </section>
+
+        <nav class="tabs" aria-label="初审页面切换">
+          <button class="tab active" data-tab="review">
+            核验结果
+            <span id="issue-count-badge">3</span>
+          </button>
+          <button class="tab" data-tab="data">结构化数据</button>
+          <button class="tab" data-tab="archive">归档记录</button>
+        </nav>
+
+        <section class="content-grid" id="review-view">
+          <div class="main-column">
+            <div class="summary-strip" id="summary-strip"></div>
+            <div class="panel result-panel">
+              <div class="panel-heading">
+                <div>
+                  <h2>制度核验</h2>
+                  <p id="rule-subtitle">AI 已完成 8 项规则比对，请复核标记项。</p>
+                </div>
+                <button class="text-button" id="rerun-btn">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 7v5h-5" />
+                    <path d="M4 17v-5h5" />
+                    <path d="M6.1 8A7 7 0 0 1 18.7 7L20 12" />
+                    <path d="M17.9 16A7 7 0 0 1 5.3 17L4 12" />
+                  </svg>
+                  重新核验
+                </button>
+              </div>
+              <div class="rule-list" id="rule-list"></div>
+            </div>
+            <div class="panel materials-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <h2>申报材料</h2>
+                  <p>已解析 3 份材料，共识别 26 个字段。</p>
+                </div>
+                <button class="text-button" id="view-files-btn">查看原文</button>
+              </div>
+              <div class="file-row" id="file-row"></div>
+            </div>
+          </div>
+
+          <aside class="review-column">
+            <div class="panel evidence-panel" id="evidence-panel"></div>
+            <div class="panel decision-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <h2>人工确认</h2>
+                  <p>归档与退回决定始终由审核人作出。</p>
+                </div>
+              </div>
+              <label class="human-check">
+                <input type="checkbox" id="human-checkbox" />
+                <span class="custom-check">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6" />
+                  </svg>
+                </span>
+                <span>我已核对原始材料与 AI 标注证据</span>
+              </label>
+              <div class="decision-actions">
+                <button class="button button-danger" id="return-btn">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="m9 14-4-4 4-4" />
+                    <path d="M5 10h8a6 6 0 0 1 6 6v2" />
+                  </svg>
+                  退回修改
+                </button>
+                <button class="button button-primary" id="archive-btn" disabled>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M4 7h16v13H4z" />
+                    <path d="M2 3h20v4H2zM9 11h6" />
+                  </svg>
+                  通过并归档
+                </button>
+              </div>
+              <p class="decision-note" id="decision-note">勾选核对结果后，可执行归档或退回。</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="data-view hidden" id="data-view">
+          <div class="panel data-panel">
+            <div class="panel-heading">
+              <div>
+                <h2>结构化申报数据</h2>
+                <p>大模型抽取结果已通过字段类型和算术一致性校验。</p>
+              </div>
+              <button class="button button-secondary" id="export-json-btn">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 21h14" />
+                </svg>
+                导出 JSON
+              </button>
+            </div>
+            <pre class="json-view" id="json-view"></pre>
+          </div>
+        </section>
+
+        <section class="archive-view hidden" id="archive-view">
+          <div class="archive-layout">
+            <div class="panel archive-card" id="archive-card"></div>
+            <div class="panel timeline-panel">
+              <div class="panel-heading compact">
+                <div>
+                  <h2>处理记录</h2>
+                  <p>每次核验与人工操作均写入审计日志。</p>
+                </div>
+              </div>
+              <ol class="timeline" id="timeline"></ol>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="modal" id="new-review-modal">
+      <form method="dialog" class="modal-shell">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">新建任务</span>
+            <h2>导入一批申报材料</h2>
+          </div>
+          <button class="icon-button modal-close" value="cancel" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <label class="dropzone" id="dropzone">
+            <input type="file" id="file-input" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg,.png" />
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 16V4" />
+              <path d="m7 9 5-5 5 5" />
+              <path d="M5 20h14" />
+            </svg>
+            <strong>拖入申报材料，或点击选择文件</strong>
+            <span>支持 Word、Excel、PDF 与图片</span>
+          </label>
+          <div class="preset-heading">
+            <span>演示材料</span>
+            <small>直接载入预置测试批次</small>
+          </div>
+          <div class="preset-grid" id="preset-grid">
+            <button class="preset-option" data-preset="practice-green" type="button">
+              <span class="status-dot status-green"></span>
+              <strong>规范申报样例</strong>
+              <small>8 项全部通过</small>
+            </button>
+            <button class="preset-option active" data-preset="social-warning" type="button">
+              <span class="status-dot status-yellow"></span>
+              <strong>待核实材料</strong>
+              <small>含 2 项人工复核</small>
+            </button>
+            <button class="preset-option" data-preset="community-failed" type="button">
+              <span class="status-dot status-red"></span>
+              <strong>不合规材料</strong>
+              <small>含 5 项退回问题</small>
+            </button>
+          </div>
+          <div class="uploaded-files hidden" id="uploaded-files"></div>
+        </div>
+        <div class="modal-footer">
+          <button class="button button-secondary" value="cancel">取消</button>
+          <button class="button button-primary" id="start-review-btn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m12 3 1.5 5.5L19 10l-5.5 1.5L12 17l-1.5-5.5L5 10l5.5-1.5L12 3Z" />
+              <path d="m19 17 .7 2.3L22 20l-2.3.7L19 23l-.7-2.3L16 20l2.3-.7L19 17Z" />
+            </svg>
+            开始智能初审
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-small" id="confirm-modal">
+      <form method="dialog" class="modal-shell">
+        <div class="confirm-icon" id="confirm-icon"></div>
+        <h2 id="confirm-title">确认归档此批次？</h2>
+        <p id="confirm-copy"></p>
+        <div class="modal-footer confirm-actions">
+          <button class="button button-secondary" value="cancel">取消</button>
+          <button class="button button-primary" id="confirm-action-btn" type="button">确认归档</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog class="modal modal-small" id="help-modal">
+      <form method="dialog" class="modal-shell">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">演示说明</span>
+            <h2>智审通原型演示路径</h2>
+          </div>
+          <button class="icon-button modal-close" value="cancel" aria-label="关闭">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="m6 6 12 12M18 6 6 18" />
+            </svg>
+          </button>
+        </div>
+        <div class="help-steps">
+          <div><span>1</span><p>从左侧切换三组预置申报材料，观察绿色、黄色、红色分级。</p></div>
+          <div><span>2</span><p>点击核验项，在右侧查看制度依据、原文证据与修改建议。</p></div>
+          <div><span>3</span><p>勾选人工核对，执行通过归档或退回修改，查看处理记录。</p></div>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="processing-overlay hidden" id="processing-overlay" aria-live="polite">
+      <div class="processing-box">
+        <div class="scan-mark">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3" />
+            <path d="M8 12h8" />
+          </svg>
+        </div>
+        <h2>正在执行智能初审</h2>
+        <div class="processing-steps">
+          <span class="active">解析材料</span>
+          <span>抽取字段</span>
+          <span>匹配制度</span>
+        </div>
+        <div class="progress-track"><span></span></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
