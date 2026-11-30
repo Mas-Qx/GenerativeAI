@@ -29,7 +29,7 @@ system-prompt.md              可配置到 Coze/Dify 的系统提示词
 knowledge-rules.json          15 条制度规则
 sample-data.json              3 组主案例与 4 组边界案例
 demo-script.md                5 分钟演示视频脚本
-docs/                         参赛项目说明书
+docs/                         参赛项目说明书与答辩 PPT
 release/                      可下载的比赛交付包
 ```
 
@@ -44,4 +44,4 @@ release/                      可下载的比赛交付包
 1. 接入真实的文档解析、OCR 与表格计算服务。
 2. 在 Coze、Dify 或自建服务中配置系统提示词与规则库。
 3. 使用脱敏真实材料比较 AI 初审与人工初审。
-4. 完成答辩 PPT、5 分钟演示视频和现场答辩演练。
+4. 完成 5 分钟演示视频和现场答辩演练。
